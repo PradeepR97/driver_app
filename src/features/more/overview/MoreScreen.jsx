@@ -10,7 +10,6 @@ import {
 } from '../../../services/profileApi';
 import { colors } from '../../../theme/colors';
 import BlePhoneGatewayHubScreen from '../../settings/frontend/screens/BlePhoneGatewayHubScreen';
-import ServerSettingsScreen from '../../settings/ServerSettingsScreen';
 import DriverDetailsScreen from '../driverDetails/DriverDetailsScreen';
 import styles from './MoreScreen.styles';
 
@@ -21,7 +20,6 @@ const PROFILE_MENU_ITEMS = [ // KAN-27 | Driver App Module Requirement | Created
   { id: 'leaveMode', label: 'Leave request', icon: 'calendar', tone: 'slate' },
   // Why: open BLE Gateway/Reader settings hub so this phone can replace the external van gateway
   { id: 'bleGateway', label: 'BLE Gateway', icon: 'bluetooth', tone: 'slate' },
-  { id: 'server', label: 'Server', icon: 'settings', tone: 'slate' },
   { id: 'logout', label: 'Log out', icon: 'log-out', tone: 'error' },
 ];
 
@@ -210,8 +208,8 @@ export default function MoreScreen({ driverToken, onLogout, canLeave, onSwitchTo
       onSwitchToLeave?.();
       return;
     }
-    // Why: details / server / BLE gateway are nested screens opened from Profile only
-    if (itemId === 'details' || itemId === 'server' || itemId === 'bleGateway') {
+    // Why: details / BLE gateway are nested screens opened from Profile only
+    if (itemId === 'details' || itemId === 'bleGateway') {
       setSelectedMenu(itemId);
     }
   }
@@ -231,15 +229,6 @@ export default function MoreScreen({ driverToken, onLogout, canLeave, onSwitchTo
         }}
         details={detailRows}
         onBack={() => setSelectedMenu(null)}
-      />
-    );
-  }
-
-  if (selectedMenu === 'server') {
-    return (
-      <ServerSettingsScreen
-        onBack={() => setSelectedMenu(null)}
-        onSaved={() => onLogout?.()}
       />
     );
   }

@@ -3,7 +3,6 @@ import { Animated, Modal, Pressable, ScrollView, StyleSheet, View } from 'react-
 import { Ionicons } from '@expo/vector-icons';
 
 import AppText from '../../../components/common/AppText';
-import ServerSettingsScreen from '../../settings/ServerSettingsScreen';
 import ModeSwitcher from '../components/ModeSwitcher';
 import { getNameInitial } from '../../../utils/nameInitial';
 import { colors } from '../../../theme/colors';
@@ -12,7 +11,6 @@ import { spacing } from '../../../theme/spacing';
 
 const MENU = [ // KAN-28 | Teacher App Module Requirement | Created by Swetha on 18 Nov 2026 | Staff late reason, leave, push ack dialog, and payroll late/leave review.
   { id: 'details', label: 'Profile', icon: 'person-outline', tone: 'purple' },
-  { id: 'server', label: 'Server', icon: 'settings-outline', tone: 'slate' },
   { id: 'logout', label: 'Log out', icon: 'log-out-outline', tone: 'error' },
 ];
 
@@ -191,10 +189,6 @@ export default function TeacherMoreScreen({
 }) {
   const [menu, setMenu] = useState(null);
   const [logoutVisible, setLogoutVisible] = useState(false);
-
-  if (menu === 'server') {
-    return <ServerSettingsScreen onBack={() => setMenu(null)} onSaved={() => onLogout?.()} />;
-  }
 
   if (menu === 'details') {
     return (

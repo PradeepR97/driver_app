@@ -13,7 +13,7 @@ import useSheetEntrance from '../components/useSheetEntrance';
 import LoginForm from './LoginForm';
 
 /** Asks for the school phone number and requests the login code. */
-export default function LoginScreen({ initialMobileNumber = '', onOtpRequested, onOpenServer }) { // KAN-27 | Driver App Module Requirement | Created by Swetha on 18 Nov 2026 | Trip, schedule, van attendance, BLE gateway, and driver home.
+export default function LoginScreen({ initialMobileNumber = '', onOtpRequested }) { // KAN-27 | Driver App Module Requirement | Created by Swetha on 18 Nov 2026 | Trip, schedule, van attendance, BLE gateway, and driver home.
   const [mobileNumber, setMobileNumber] = useState(initialMobileNumber);
   const [agreed, setAgreed] = useState(initialMobileNumber.length === MOBILE_LENGTH);
   const [termsError, setTermsError] = useState(false);
@@ -70,7 +70,6 @@ export default function LoginScreen({ initialMobileNumber = '', onOtpRequested, 
               setTermsError(false);
             }}
             canSend={mobileNumber.length === MOBILE_LENGTH}
-            onOpenServer={onOpenServer}
           />
         </Animated.View>
       </KeyboardAvoidingContainer>

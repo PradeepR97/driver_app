@@ -55,11 +55,6 @@ export default StyleSheet.create({ // KAN-27 | Driver App Module Requirement | C
     marginTop: spacing.lg,
     textAlign: 'center',
   },
-  serverLink: {
-    marginTop: spacing.sm,
-    alignSelf: 'center',
-    paddingVertical: spacing.sm,
-  },
   termsError: {
     marginTop: spacing.sm,
     marginLeft: spacing.xl + spacing.xs,

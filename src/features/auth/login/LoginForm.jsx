@@ -20,7 +20,6 @@ export default function LoginForm({ // KAN-27 | Driver App Module Requirement | 
   agreed,
   termsError,
   onToggleAgree,
-  onOpenServer,
 }) {
   const inputRef = useRef(null);
 
@@ -100,18 +99,6 @@ export default function LoginForm({ // KAN-27 | Driver App Module Requirement | 
       <AppText variant="body" color={colors.textSecondary} style={styles.helpText}>
         Need help? Contact your school office
       </AppText>
-      {onOpenServer ? (
-        <Pressable
-          onPress={onOpenServer}
-          accessibilityRole="button"
-          accessibilityLabel="Change school server"
-          style={styles.serverLink}
-        >
-          <AppText variant="body" color={colors.secondary} style={styles.termsLink}>
-            Server
-          </AppText>
-        </Pressable>
-      ) : null}
     </View>
   );
 }
