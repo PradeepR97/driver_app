@@ -17,3 +17,33 @@ workflows:
           npx eas-cli build --platform android --profile production --local --non-interactive --output build.aab
     artifacts:
       - build.aab
+
+  ios-production:
+    name: School App - iOS Production (.ipa)
+    max_build_duration: 60
+    instance_type: linux_x2
+    environment:
+      groups:
+        - expo_credentials
+      node: 20
+      vars:
+        EXPO_NO_TELEMETRY: "1"
+    scripts:
+      - name: Install dependencies
+        script: npm ci
+      - name: Build iOS app via EAS (cloud) and fetch .ipa
+        script: |
+          npx eas-cli build --platform ios --profile production --non-interactive --wait --json > build-result.json
+          node -e "
+            const runs = JSON.parse(require('fs').readFileSync('build-result.json', 'utf8'));
+            const build = Array.isArray(runs) ? runs[0] : runs;
+            if (!build || build.status !== 'FINISHED' || !build.artifacts || !build.artifacts.buildUrl) {
+              console.error('EAS build did not finish successfully:', JSON.stringify(build, null, 2));
+              process.exit(1);
+            }
+            require('fs').writeFileSync('artifact-url.txt', build.artifacts.buildUrl);
+          "
+          curl -L -o build.ipa "$(cat artifact-url.txt)"
+    artifacts:
+      - build.ipa
+      - build-result.json
